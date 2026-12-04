@@ -53,7 +53,17 @@ The game was copied from the Foundry [chess starter](https://github.com/Zach-Shi
   - **Setup:** 36 white pawns, no white king, a full black army.
   - **Rules:** first-rank double steps work, but not through a piece. White is never in check. Black wins by taking the last white piece, and White wins by checkmate. A lone white minor piece is not a draw. Stalemate is a draw.
   - **Bot:** it takes the last white piece, and it mates when it can. Bot-vs-bot games stay legal and plain JSON.
-- **Browser:** the starter's `npm run e2e` played a full UI game against the Hard bot. `node scripts/screenshots.mjs` played games at desktop and phone width with no console errors. A Claude Haiku browser tester played the live site; results are in the session report.
+- **Browser:**
+  - The starter's `npm run e2e` played a full UI game against the Hard bot.
+  - `node scripts/screenshots.mjs` played games at desktop and phone width with no console errors.
+  - A Claude Haiku browser tester played the live site and found no bugs:
+    - It verified the starting position: 36 pawns, no white king.
+    - It played 22 moves as White and 8 as Black against the Easy bot, through captures, promotion and check.
+    - It used a first-rank double step (a1-a3).
+    - It watched the horde counter fall from 36 to 23, matching the board.
+    - Phone width played fine, and there were no console errors.
+    - It did not play a game to its end. The end-of-game rules are covered by the unit tests.
+    - From its notes, the rules card now says that promoted pieces count toward the horde and that White never castles.
 - **Not tested:** real phones and tablets, and installing the app on iOS.
 
 ## Known limitations

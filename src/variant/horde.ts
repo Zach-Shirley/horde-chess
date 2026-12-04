@@ -26,7 +26,7 @@ export const hordeChess = defineVariant({
     },
     {
       title: "How each side wins",
-      text: "White wins by checkmating the black king. Black wins by capturing every white piece, including anything a pawn has promoted to. White has no king, so White is never in check."
+      text: "White wins by checkmating the black king. Black wins by capturing every white piece, including anything a pawn has promoted to (the panel counts those as part of the horde). White has no king, so White is never in check and never castles."
     },
     {
       title: "First-rank pawns",
