@@ -1,0 +1,61 @@
+/* Horde Chess: the horde panel and the pawns closing in on Black's back ranks. */
+.horde-panel {
+  display: grid;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.horde-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.horde-panel strong {
+  font-family: var(--font-display);
+  color: var(--text);
+}
+
+.horde-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--ink-4);
+}
+
+.horde-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #efe3cb, #ffd98a);
+  box-shadow: 0 0 10px rgba(255, 217, 138, 0.5);
+  transition: width 400ms ease;
+}
+
+.horde-alert {
+  margin: 0;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.horde-alert.urgent {
+  animation: horde-pulse 1.2s ease-in-out infinite;
+}
+
+/* A white pawn on rank 6 or beyond glows: the horde's spearhead. */
+.horde-front .piece-art {
+  filter: drop-shadow(0 0 8px rgba(255, 210, 120, 0.85));
+}
+
+@keyframes horde-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horde-alert.urgent {
+    animation: none;
+  }
+}

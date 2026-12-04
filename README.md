@@ -1,0 +1,81 @@
+# Horde Chess
+
+Thirty-six white pawns against a full black army. The horde has no king: Black has to wipe it out before it breaks through.
+
+**Live:** https://horde-chess.vercel.app
+
+**Status:** Playable v1.0 (2026-12-03). The full horde rules (checked against the reference perft counts), a bot for either side, pass-and-play, an offline-installable app and a phone layout.
+
+![A game in progress, with the horde panel](docs/screenshots/game.webp)
+
+**In short:** White is a wall of pawns with no king, so it can never be checked. It wins by checkmate. Black wins by capturing every white piece.
+
+![Home screen](docs/screenshots/home.webp)
+
+<img src="docs/screenshots/phone-game.webp" alt="Phone layout" width="300" />
+
+## How to play
+
+1. **The horde.** White has 36 pawns and nothing else. They fill ranks 1 to 4, plus b5, c5, f5 and g5. Black has the normal army.
+2. **How each side wins.** White wins by checkmating the black king. Black wins by capturing every white piece, including anything a pawn has promoted to. White has no king, so White is never in check.
+3. **First-rank pawns.** White pawns on the first rank may move one or two squares, just like pawns on the second rank. Everything else is normal chess: promotion, en passant, and castling for Black.
+4. **Draws.** Stalemate (no legal move for the side to move), threefold repetition and the fifty-move rule. There is no insufficient-material draw: even a lone white bishop can still be hunted down.
+
+The side panel tracks how much of the horde is left and warns when a pawn is closing in. A pawn that reaches the sixth rank glows as the horde's spearhead. White's player icon is a pawn, because the horde has no king.
+
+Modes: **Play a Bot** (Easy, Medium, Hard, as either colour) or **Pass & Play** on one device.
+
+## Run it locally
+
+```powershell
+npm install
+npm run dev        # http://127.0.0.1:5173
+npm test           # engine, perft, bot and Horde rule tests
+npm run build      # type-check and build to dist/ (with the offline service worker)
+```
+
+Build for a sub-path (what the Foundry Arcade does): `npx vite build --base=/play/horde-chess/`, or set `$env:BASE_PATH="/play/horde-chess/"` before `npm run build`.
+
+## How it works
+
+The game was copied from the Foundry [chess starter](https://github.com/Zach-Shirley/chess-starter) and adds one variant file on top of it: [`src/variant/horde.ts`](src/variant/horde.ts).
+
+- `startFen` sets up the horde. White has no king, so the starter's check rules never apply to White.
+- `pieceMoves` adds the two-square step for first-rank white pawns.
+- `outcome` declares the win for Black when no white piece is left. It also drops the standard insufficient-material draw.
+- `evaluate` adds a bonus for advanced white pawns, so the bot pushes the horde and Black takes the breakthrough seriously.
+- The panel and the glow are in [`src/variant/hordeUi.tsx`](src/variant/hordeUi.tsx) and [`src/theme/variant.css`](src/theme/variant.css).
+
+## Verification
+
+- **Automated (`npm test`, 115 tests):** the starter's perft, rules and bot suites, plus 11 Horde tests:
+  - **Perft from the start position:** 8, 128, 1,274, 23,310, the published horde reference counts.
+  - **Setup:** 36 white pawns, no white king, a full black army.
+  - **Rules:** first-rank double steps work, but not through a piece. White is never in check. Black wins by taking the last white piece, and White wins by checkmate. A lone white minor piece is not a draw. Stalemate is a draw.
+  - **Bot:** it takes the last white piece, and it mates when it can. Bot-vs-bot games stay legal and plain JSON.
+- **Browser:** the starter's `npm run e2e` played a full UI game against the Hard bot. `node scripts/screenshots.mjs` played games at desktop and phone width with no console errors. A Claude Haiku browser tester played the live site; results are in the session report.
+- **Not tested:** real phones and tablets, and installing the app on iOS.
+
+## Known limitations
+
+- No online play yet. The engine is ready for it (see the chess starter's notes).
+- The bot is a general chess search with a horde-aware evaluation. It does not know horde opening theory.
+
+## Story
+
+Zach is building a family of chess variants for the Foundry Arcade, one repo per variant, all copied from a shared starter. Horde Chess was built on 2026-12-03, after Amnesia, Atomic and Fog of War Chess.
+
+## AI assistance and Zach's role
+
+Built by Claude (Anthropic) coding agents working in Zach's Foundry workflow. Zach chose the variant and set the requirements: tests, a bot that plays the variant, a rules card, an offline app with a configurable base path, a browser play-test and the publication standard. The agent wrote the rules, tests, evaluation, panel and docs. An AI browser tester played the live build.
+
+## Attribution
+
+- **Horde chess** is a traditional chess variant, made popular on online chess servers, which use this 36-pawn starting position. This app is an independent implementation.
+- The chess engine, bot, UI and art come from the Foundry chess starter. The renders are original three.js work. The bot's evaluation tables come from Tomasz Michniewski's "Simplified Evaluation Function" (Chess Programming Wiki).
+- Fonts: Inter and Unbounded (SIL Open Font License), bundled via Fontsource.
+- Icons: Lucide (ISC License).
+
+## License
+
+None. All rights reserved; source is public to read.
