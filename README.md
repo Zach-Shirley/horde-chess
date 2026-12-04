@@ -4,7 +4,7 @@ Thirty-six white pawns against a full black army. The horde has no king: Black h
 
 **Live:** https://horde-chess.vercel.app
 
-**Status:** Playable v1.0 (2026-12-03). The full horde rules (checked against the reference perft counts), a bot for either side, pass-and-play, an offline-installable app and a phone layout.
+**Status:** v1.1 (2026-12-04). The full horde rules (checked against the reference perft counts), a bot for either side, pass-and-play, an offline-installable app and a phone layout.
 
 ![A game in progress, with the horde panel](docs/screenshots/game.webp)
 
@@ -44,6 +44,7 @@ The game was copied from the Foundry [chess starter](https://github.com/Zach-Shi
 - `pieceMoves` adds the two-square step for first-rank white pawns.
 - `outcome` declares the win for Black when no white piece is left. It also drops the standard insufficient-material draw.
 - `evaluate` adds a bonus for advanced white pawns, so the bot pushes the horde and Black takes the breakthrough seriously.
+- **The bot** (`src/bot.ts`) is an iterative-deepening alpha-beta search with quiescence. v1.1 added a transposition table, killer moves, a history score and principal variation search, so it reaches deeper in the same time. In an 8-game match at 0.3 s a move, no game finished within 120 plies. Scored on the position at the cut-off, the v1.1 search was clearly ahead in 5, behind in 1 and level in 2.
 - The panel and the glow are in [`src/variant/hordeUi.tsx`](src/variant/hordeUi.tsx) and [`src/theme/variant.css`](src/theme/variant.css).
 
 ## Verification
@@ -64,6 +65,9 @@ The game was copied from the Foundry [chess starter](https://github.com/Zach-Shi
     - Phone width played fine, and there were no console errors.
     - It did not play a game to its end. The end-of-game rules are covered by the unit tests.
     - From its notes, the rules card now says that promoted pieces count toward the horde and that White never castles.
+- **Second play-test (v1.1, 2026-12-04):** a Claude Haiku tester played the live site again: a 19-move game as Black against Hard, a game as White against Medium, Pass & Play and phone width. It found no bugs. Nothing illegal was accepted, en passant worked, and the game survived a reload. From its notes:
+  - The "+N" material badge now says what it measures.
+  - Dialogs on a phone now scroll inside the screen.
 - **Not tested:** real phones and tablets, and installing the app on iOS.
 
 ## Known limitations
