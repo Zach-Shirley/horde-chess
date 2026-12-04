@@ -91,3 +91,22 @@ describe("bot", () => {
     expect(state.moveLog.length).toBeGreaterThan(4);
   }, 90_000);
 });
+
+describe("captured pieces in the player bars", () => {
+  it("shows no lead and no captures at the uneven start", async () => {
+    const { materialChange, piecesLost } = await import("../src/captures");
+    const s = engine.createInitialState();
+    expect(piecesLost(s.board, "white")).toEqual([]);
+    expect(piecesLost(s.board, "black")).toEqual([]);
+    expect(materialChange(s.board, "white") - materialChange(s.board, "black")).toBe(0);
+  });
+
+  it("counts a pawn taken from the horde", async () => {
+    const { materialChange, piecesLost } = await import("../src/captures");
+    // White pushes into the black pawns; Black takes one.
+    let s = engine.apply(engine.createInitialState(), "b5b6");
+    s = engine.apply(s, "a7b6");
+    expect(piecesLost(s.board, "white")).toEqual(["pawn"]);
+    expect(materialChange(s.board, "black") - materialChange(s.board, "white")).toBe(1);
+  });
+});
