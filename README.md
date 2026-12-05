@@ -23,7 +23,7 @@ Thirty-six white pawns against a full black army. The horde has no king: Black h
 
 The side panel tracks how much of the horde is left and warns when a pawn is closing in. A pawn that reaches the sixth rank glows as the horde's spearhead. White's player icon is a pawn, because the horde has no king.
 
-Modes: **Play a Bot** (Easy, Medium, Hard, as either colour) or **Pass & Play** on one device.
+Modes: **Play a Bot** (Easy, Medium, Hard, Expert, as either colour) or **Pass & Play** on one device.
 
 ## Move list, review and polish (v1.3)
 
@@ -33,6 +33,11 @@ Modes: **Play a Bot** (Easy, Medium, Hard, as either colour) or **Pass & Play** 
 - **Captured pieces.** Each player bar shows the enemy pieces that are gone, and the lead counted from the starting material. So the Horde's 36-pawn army doesn't show as a head start.
 - **Sound and motion.** There are soft clicks for picking up a piece and for undo, and the newest move and freshly captured pieces animate in. All motion respects reduced-motion settings.
 - **Final play-test (v1.3, 2026-12-04):** a Claude Haiku tester played the GitHub Pages build. Against Medium as Black, it confirmed there is no lead at the start despite the 36 pawns, the counts after exchanges were correct, and review, undo and phone width all worked. Its finding: the "?" key now also works when it arrives as Shift+/.
+
+## Hints and Expert (v1.4)
+
+- **Hint** (button or H) asks the Hard bot for a move and marks it with a teal ring on the piece and a pulsing target. The status line names the move, and the button counts how many hints you've used.
+- **Expert** is a fourth bot level. It thinks about three seconds a move and searches deeper than Hard. The difficulty picker is now a 2×2 grid.
 
 ## Run it locally
 
